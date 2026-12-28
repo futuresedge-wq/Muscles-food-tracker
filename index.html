@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Muscles food tracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Muscles">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@600;800&family=Saira:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--p:#ff0080;--k:#000;--c:#161616;--l:#333;--g:#b8b8b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--k);color:#fff;font:16px/1.5 Saira,system-ui,sans-serif;padding-bottom:84px;overflow-x:clip}
+h1,h2,h3{font-family:Oxanium,Saira,sans-serif;font-weight:800;line-height:1.1;margin:0}h1{font-size:32px}h2{font-size:21px}h3{font-size:18px}
+p{margin:0}.g{color:var(--g);font-size:14px}
+main,.top{max-width:1000px;margin:auto;padding-inline:16px}
+button,input,select,textarea{font:inherit;color:#fff;background:#242424;border:1px solid #555;border-radius:10px;min-height:44px;padding:8px 14px}
+input,select,textarea{width:100%}button{cursor:pointer}
+.go{background:var(--p);border-color:var(--p);color:#000;font-weight:600}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{background:var(--c);border-radius:16px;padding:18px}.row{display:flex;align-items:center;gap:12px}.sp{justify-content:space-between}
+.two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}.stack{display:grid;gap:14px;align-content:start}
+label{display:grid;gap:4px;font-size:14px;color:var(--g)}
+[hidden]{display:none!important}
+@media(min-width:680px){.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.top{display:flex;align-items:center;gap:14px;padding-block:14px}.top .m{height:62px}.top .w{height:40px}.top img{display:block;max-width:48%;object-fit:contain}.demo{max-width:1000px;margin:auto;padding:0 16px 14px}
+
+.ring{position:relative;width:min(230px,70%);margin:6px auto}.ring svg{display:block;width:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:13}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:800 46px/1 Oxanium,sans-serif}
+.bar{height:10px;border-radius:9px;background:#3a3a3a;overflow:hidden}.bar i{display:block;height:100%;background:var(--p);border-radius:9px}
+.item{display:flex;width:100%;justify-content:space-between;gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--l);border-radius:0;padding:9px 0;text-align:left}
+.item b{font-weight:600;white-space:nowrap}.item small{display:block;color:var(--g);font-size:13px}
+.moods,.cups{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.moods button{padding:4px;font-size:13px}.on{background:var(--p);border-color:var(--p);color:#000;font-weight:600}
+
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;height:230px;margin-top:16px}.days div{display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:13px;gap:4px}.days i{display:block;background:var(--p);border-radius:6px 6px 0 0}.big{font:800 38px/1 Oxanium,sans-serif}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cl{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;border-top:1px solid var(--l);padding:12px 0}.dots{display:flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid #777}.dots i.y{background:var(--p);border-color:var(--p)}.cl small{color:var(--g);font-size:13px;display:block}
+nav{position:fixed;inset:auto 0 0;background:#000;border-top:1px solid var(--l);display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:2}nav button{flex:1;max-width:190px;background:none;border-color:transparent;padding:6px}nav .on{background:var(--p);color:#000}
+dialog{background:var(--c);color:#fff;border:1px solid #555;border-radius:18px;width:min(520px,calc(100% - 24px));max-height:88dvh;padding:18px;overflow:auto}dialog::backdrop{background:#000b}
+.cam{position:relative;background:#000;border-radius:12px;overflow:hidden}.cam video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.cam::after{content:"";position:absolute;inset:28% 8%;border:3px solid var(--p);border-radius:10px}
+.warn{border:1px solid var(--p);border-radius:10px;padding:10px 12px}a{color:#ff6ab3}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.file{display:block;text-align:center;color:#fff;font-size:16px;background:#242424;border:1px solid #555;border-radius:10px;padding:10px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;min-height:1px;padding:0}.file:focus-within{outline:3px solid #fff}
+</style></head><body>
+<header class="top"><img class="m" src="mark.png" alt=""><img class="w" src="word.png" alt="Muscles &amp; Mental Health"></header>
+<main>
+<section id="v-food"><div class="row sp" style="margin-bottom:14px"><button id="prev" aria-label="Previous day">&#8592;</button><h1 id="day" style="text-align:center;font-size:26px"></h1><button id="next" aria-label="Next day">&#8594;</button></div>
+<div class="two"><div class="stack"><div class="card" id="sum"></div><button class="go" id="scan1">Scan a barcode</button></div><div class="stack" id="meals"></div></div></section>
+<section id="v-week" hidden><h1>Your last 7 days</h1><div class="card" style="margin:16px 0"><h3>Calories per day</h3><p class="g" id="wkt"></p><div class="days" id="days"></div></div><div class="card three" id="wks"></div></section>
+<section id="v-foods" hidden><h1>Foods</h1><div class="card stack" style="margin:16px 0"><h2>Scan test</h2><p id="tally"></p><button id="tclear">Start the test over</button></div><div class="card stack"><div class="row sp"><h2>Added by you</h2><button id="newf">Add a food</button></div><div id="mine"></div></div><p class="g" style="margin-top:16px" id="src"></p></section>
+<section id="v-targets" hidden><h1>Daily targets</h1><form class="card stack" id="tf" style="margin-top:16px"><label>Calories<input id="tk" type="number" min="1200" max="5000" required></label><div class="three"><label>Protein (g)<input id="tp" type="number" min="20" max="400" required></label><label>Carbs (g)<input id="tc" type="number" min="20" max="700" required></label><label>Fat (g)<input id="tq" type="number" min="20" max="250" required></label></div><p class="g" id="tm"></p><button class="go">Save targets</button><p role="status" id="tmsg"></p></form></section>
+</main>
+<nav aria-label="Views"><button data-v="food">Food</button><button data-v="week">Week</button><button data-v="foods">Foods</button><button data-v="targets">Targets</button></nav>
+<dialog id="add" aria-labelledby="at"><div class="row sp"><h2 id="at"></h2><button data-x>Close</button></div>
+<div id="s-pick" class="stack" style="margin-top:14px"><button class="go" id="scan2">Scan a barcode</button><input id="q" type="search" placeholder="Search foods" aria-label="Search foods"><div id="res"></div><button id="ownb">Add your own food</button></div>
+<div id="s-scan" class="stack" style="margin-top:14px" hidden><div class="cam"><video id="vid" playsinline muted></video></div><p id="sm" role="status"></p><label class="file">Use a photo of the barcode<input id="ph" type="file" accept="image/*"></label><form id="cf" class="row"><input id="ci" inputmode="numeric" placeholder="Or type the barcode number" aria-label="Barcode number"><button>Look up</button></form></div>
+<form id="s-own" class="stack" style="margin-top:14px" hidden><p id="om" class="warn"></p><label>Name<input id="on" required maxlength="80"></label><div class="pair"><label>Serving, as on the label<input id="ou" required maxlength="40" placeholder="1 bar"></label><label>Serving weight (g), if listed<input id="og" type="number" min="0.1" max="5000" step="any"></label><label>Calories per serving<input id="ok" type="number" min="0" max="5000" step="any" required></label><label>Protein (g)<input id="op" type="number" min="0" max="500" step="any" required></label><label>Carbs (g)<input id="oc" type="number" min="0" max="800" step="any" required></label><label>Fat (g)<input id="of" type="number" min="0" max="500" step="any" required></label></div><button class="go">Save food</button></form>
+<form id="s-amt" class="stack" style="margin-top:14px" hidden><div><h3 id="an"></h3><p class="g" id="ab"></p></div><p class="warn" id="aw" hidden></p><div class="pair"><label>Amount<input id="as" type="number" min="0.01" max="5000" step="any" required></label><label>Measured in<select id="au"></select></label></div><label>Meal<select id="am"></select></label><p id="ai"></p><button class="go" id="asave"></button><button type="button" id="fix">Numbers don't match the label</button><button type="button" id="adel">Remove from this day</button></form></dialog>
+<script src="zxing.js"></script><script src="app.js"></script></body></html>
